@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RegEx Tester Live | Validador de Expressões Regulares</title>
+  <meta name="description" content="Teste, valide e depure expressões regulares em tempo real com grupos, flags, destaques e exemplos práticos." />
+  <meta name="keywords" content="regex tester, regex validator, expressão regular, validador regex, regex online" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' https://pagead2.googlesyndication.com https://www.googletagservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https:; frame-src https:;" />
+  <meta property="og:title" content="RegEx Tester Live" />
+  <meta property="og:description" content="Validador de Expressões Regulares em tempo real com UI profissional." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://regex.techcodecompany.com/" />
+  <meta property="og:image" content="https://regex.techcodecompany.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RegEx Tester Live" />
+  <meta name="twitter:description" content="Validador de Expressões Regulares em tempo real com UI profissional." />
+  <meta name="twitter:image" content="https://regex.techcodecompany.com/og-image.png" />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="canonical" href="https://regex.techcodecompany.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "RegEx Tester Live",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "description": "Validador de expressões regulares em tempo real com destaque de matches e grupos."
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Pular para o conteúdo</a>
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">R</div>
+        <div>
+          <h1>RegEx Tester Live</h1>
+          <p>Validador de Expressões Regulares</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="ghost-btn" aria-label="Alternar tema">Tema</button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container layout" role="main">
+    <aside class="sidebar-left" aria-label="Barra lateral esquerda">
+      <section class="card ad-card" aria-label="Anúncio quadrado">
+        <h2>Anúncio</h2>
+        <p>Publicidade (Quadrado)</p>
+        <ins class="adsbygoogle ad-square"
+             style="display:block"
+             data-ad-client="ca-pub-6566192641888645"
+             data-ad-slot="9222479973"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </section>
+
+      <section class="card">
+        <h2>Exemplos rápidos</h2>
+        <div class="examples" id="examples"></div>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-label="Área de teste de regex">
+      <section class="card input-card">
+        <div class="input-row">
+          <label for="regexInput">Expressão regular</label>
+          <div class="chip-row" aria-label="Flags">
+            <button class="chip-btn" data-flag="g" aria-label="Flag g">g</button>
+            <button class="chip-btn" data-flag="i" aria-label="Flag i">i</button>
+            <button class="chip-btn" data-flag="m" aria-label="Flag m">m</button>
+            <button class="chip-btn" data-flag="s" aria-label="Flag s">s</button>
+            <button class="chip-btn" data-flag="u" aria-label="Flag u">u</button>
+            <button class="chip-btn" data-flag="y" aria-label="Flag y">y</button>
+          </div>
+        </div>
+        <div class="regex-wrap">
+          <span class="slash">/</span>
+          <input id="regexInput" type="text" spellcheck="false" placeholder="Ex: ^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" />
+          <span class="slash">/</span>
+          <input id="flagsInput" class="flags-input" type="text" value="gi" maxlength="6" spellcheck="false" aria-label="Flags da expressão" />
+        </div>
+        <p id="regexStatus" class="status neutral" role="status" aria-live="polite">Digite uma expressão para começar.</p>
+      </section>
+
+      <section class="card">
+        <label for="testInput">Texto para teste</label>
+        <textarea id="testInput" rows="8" placeholder="Cole ou digite o texto aqui para testar os matches..."></textarea>
+      </section>
+
+      <section class="card result-grid">
+        <article>
+          <h3>Resumo</h3>
+          <ul id="summaryList" class="summary-list">
+            <li>Total de matches: <strong id="totalMatches">0</strong></li>
+            <li>Primeiro índice: <strong id="firstIndex">-</strong></li>
+            <li>Último índice: <strong id="lastIndex">-</strong></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Texto destacado</h3>
+          <div id="highlightOutput" class="highlight-output"></div>
+        </article>
+      </section>
+
+      <section class="card ad-card" aria-label="Anúncio banner">
+        <h3>Publicidade</h3>
+        <ins class="adsbygoogle ad-banner"
+             style="display:block"
+             data-ad-client="ca-pub-6566192641888645"
+             data-ad-slot="5183612327"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </section>
+
+      <section class="card">
+        <h3>Capturas de grupos</h3>
+        <div id="groupsOutput" class="groups-output"></div>
+      </section>
+    </section>
+
+    <aside class="sidebar-right" aria-label="Barra lateral direita">
+      <section class="card ad-card sticky" aria-label="Anúncio vertical">
+        <h2>Publicidade</h2>
+        <p>Publicidade (Vertical)</p>
+        <ins class="adsbygoogle ad-vertical"
+             style="display:block"
+             data-ad-client="ca-pub-6566192641888645"
+             data-ad-slot="8543823128"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </section>
+
+      <section class="card">
+        <h2>FAQ</h2>
+        <details>
+          <summary>Como ativar flags?</summary>
+          <p>Use os botões de flags ou digite direto no campo ao lado da regex.</p>
+        </details>
+        <details>
+          <summary>Por que alguns matches não aparecem?</summary>
+          <p>Verifique se a expressão está válida e se a flag global <strong>g</strong> está ativa para múltiplos resultados.</p>
+        </details>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer container">
+    <p>RegEx Tester Live • Front-end pronto para Google AdSense, SEO técnico e validações automatizadas.</p>
+  </footer>
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6566192641888645" crossorigin="anonymous"></script>
+  <script type="module" src="script.js" defer></script>
+</body>
+</html>
